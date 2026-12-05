@@ -9,7 +9,7 @@ navigation:
 
 Filters are virtual channel rules that decide exactly which resources a channel is allowed to move. Open them from the 3x2 filter grid on the right side of the node screen; see [Filters & Upgrades](../nodes/filters-upgrades.md).
 
-Without any filters the channel transfers everything that matches its Type. Add a filter and only resources that pass the filter's rules get through.
+Without any filters the channel transfers everything its Resources allow. Add a filter and only resources that pass the filter's rules get through. One filter can hold items, fluids and chemicals together: left-click a slot with a bucket to add the bucket item, right-click to add the fluid inside it. A whitelist only restricts the kinds it has entries for, so a filter listing only cobblestone still lets every fluid through.
 
 Filter slots are **per-channel**. Every channel on a node keeps its own independent set of 6 filter buttons, so one node can run 6 totally different filter configurations at once.
 
@@ -37,8 +37,10 @@ Open a virtual filter from the node filter grid to flip the mode.
 
 When a channel has more than one filter in its grid, the **Any / All** button at the top of the Filters panel decides how they combine:
 
-- **Match Any**: a resource passes if **at least one** filter accepts it.
+- **Match Any**: a resource passes if **any whitelist** lists it, or if the channel has a blacklist and **no blacklist** lists it. A whitelist entry overrides a blacklist, and several blacklists still block everything on any of them.
 - **Match All**: a resource passes only if **every** filter accepts it.
+
+In Match Any, a slot-mapped whitelist entry next to a blacklist no longer restricts slots: the item can go into any slot no blacklist covers. Use Match All to keep only the whitelist.
 
 For a full walkthrough, see [Filters & Upgrades](../nodes/filters-upgrades.md#filters).
 
@@ -113,6 +115,7 @@ Every slot in a Normal Filter's main grid is more than a single-item check. Open
 - **Stock**: reserve items on Senders, or cap destination stock on Receivers.
 - **NBT**: add up to 6 active NBT/component rules, or paste raw SNBT for advanced cases.
 - **Slots**: restrict this entry to specific attached-inventory slot indices.
+- **Side**: the face of the receiving block this item, fluid or chemical goes in through. **Same as node** uses the receiving channel's side. On a Sender's filter it applies to every Receiver; on a Receiver's filter it applies to that block and wins over the Sender's. A vanilla Furnace can take ore through Up and coal through North from one channel. The face the Sender pulls from is always the channel's side. Left-click cycles forward, right-click goes back.
 
 Leave Batch or Stock at `0` to fall back to the channel settings or disable the threshold.
 
@@ -126,7 +129,7 @@ This clipboard lives only in your current game session. It is **not** saved to t
 
 What gets copied depends on the filter type:
 
-- **Normal Filter**: every entry plus its per-entry rules — item, fluid, chemical, or `#tag`, batch and stock amounts, slot mapping, NBT (strict flag, raw SNBT, rules, and Match Any/All mode), durability, and enchanted state — along with the filter's Whitelist/Blacklist mode and Type.
+- **Normal Filter**: every entry plus its per-entry rules — item, fluid, chemical, or `#tag`, batch and stock amounts, slot mapping, side, NBT (strict flag, raw SNBT, rules, and Match Any/All mode), durability, and enchanted state — along with the filter's Whitelist/Blacklist mode.
 - **Mod**: Whitelist/Blacklist mode, Type, and the selected mod id.
 - **Regex**: Whitelist/Blacklist mode, Type, the regex pattern, and the match scope.
 

@@ -27,15 +27,15 @@ local lc = peripheral.find("logistics_computer")
 
 `net`代表网络ID或其全名。频道列表按界面顺序排列，列表各元素的`index`即为[I/O监视器](../computer/io-monitor.md)中显示的`CH`数，从0起始。也即，CH0对应`channels[1]`。图边（下表edges）下的`channels`中也为CH数。
 
-| 方法               | 返回值                                                                                                              |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `listNetworks()`   | `{ {id, name, nodeCount, starred, color, createdAt}, ... }`                                                         |
-| `getChannels(net)` | `{ {index, name, type, nodeCount}, ... }`：频道下没有启用的节点时`type`为nil                                        |
-| `getNodes(net)`    | `{ {id, label, block, pos, attachedPos, dimension, visible, highlighted}, ... }`：仅包含加载的节点                  |
-| `getGraph(net)`    | `{ name, totalNodes, vertices, edges }`：vertices下有`key, label, x, y, nodes`；edges下有`from, to, type, channels` |
-| `watch(net)`       | 开始记录该电脑的遥测数据                                                                                            |
-| `unwatch(net)`     | 停止记录                                                                                                            |
-| `getFlow(net)`     | 上一次遥测采样数据，在第一秒前调用返回nil；网络未被监测则报错                                                       |
+| 方法               | 返回值                                                                                                                                   |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `listNetworks()`   | `{ {id, name, nodeCount, starred, color, createdAt}, ... }`                                                                              |
+| `getChannels(net)` | `{ {index, name, type, types, nodeCount}, ... }`：`types`中为频道的所有资源类型；`type`是其中的第一个，频道下没有启用的节点时两者均为nil |
+| `getNodes(net)`    | `{ {id, label, block, pos, attachedPos, dimension, visible, highlighted}, ... }`：仅包含加载的节点                                       |
+| `getGraph(net)`    | `{ name, totalNodes, vertices, edges }`：vertices下有`key, label, x, y, nodes`；edges下有`from, to, type, channels`                      |
+| `watch(net)`       | 开始记录该电脑的遥测数据                                                                                                                 |
+| `unwatch(net)`     | 停止记录                                                                                                                                 |
+| `getFlow(net)`     | 上一次遥测采样数据，在第一秒前调用返回nil；网络未被监测则报错                                                                            |
 
 类型可为`item`、`fluid`、`energy`、`chemical`、`source`。
 
@@ -48,7 +48,7 @@ local _, side, networkId, sample = os.pullEvent("logistics_flow")
 -- sample.channels[1].total, sample.channels[1].resources[1].displayName
 ```
 
-每一个频道都有其`index`、`type`、`total`（该秒内传输的量，单位与I/O监视器一致），以及`resources`（前16种物品、流体、化学品，均有其`kind`、`name`、`displayName`、`amount`）。能量和魔源频道的resouces列表为空。
+每一个频道都有其`index`、`type`、`types`、`total`（该秒内第一种类型传输的量，单位与I/O监视器一致）、`totals`（各类型的传输量，键为类型名），以及`resources`（前16种物品、流体、化学品，均有其`kind`、`name`、`displayName`、`amount`）。能量和魔源频道的resouces列表为空。
 
 计算机重启或断连时监测即会结束，因此需在`startup`脚本中调用`watch`。所有者失去网络访问权，或网络被删除时，监测也会结束，且不会报错。
 

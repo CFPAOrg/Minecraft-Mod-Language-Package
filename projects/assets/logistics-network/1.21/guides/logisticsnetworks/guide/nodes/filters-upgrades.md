@@ -9,7 +9,7 @@ navigation:
 
 ![Right-side panel — Filters 3x2 grid, Upgrades 2x2 grid, Docs button, Tweaks button](images/filters-upgrades-full.png)
 
-The right-hand panel of the node configuration screen holds four things: a 3x2 grid of filter slots, a 2x2 grid of upgrade slots, a **Docs** button, and a **Tweaks** button. Each one is covered below.
+The right-hand panel of the node configuration screen holds four things: a 3x2 grid of filter slots, a 3x2 grid of upgrade slots, a **Docs** button, and a **Tweaks** button. Each one is covered below.
 
 ## Filters
 
@@ -31,13 +31,13 @@ The right-hand panel of the node configuration screen holds four things: a 3x2 g
 - The button picker creates **Normal**, **Mod**, or **Regex** filters. Inside a Normal filter you configure item, fluid, chemical, tag, NBT, durability, enchanted, slot, batch, and stock rules, and adjust its capacity.
 - For detail on each filter type and how to configure them, see [Filters](../filters/index.md).
 
-**Empty slots = pass everything.** If all 6 slots are empty, the channel transfers any matching resource (subject to Type — an Item channel still only moves items, obviously). Filters are an optional narrowing, not a requirement.
+**Empty slots = pass everything.** If all 6 slots are empty, the channel transfers anything its Resources allow. Filters are an optional narrowing, not a requirement.
 
 ### The Any / All button
 
 Use Primary Interaction on the button above the filter grid to toggle between the two match modes:
 
-- **Match Any** (default) — a resource is allowed if it passes **at least one** filter. Filters work like a checklist of acceptable items; any filter that says "yes" is enough.
+- **Match Any** (default) — a resource is allowed if **any whitelist** lists it, or if the channel has a blacklist and **no blacklist** lists it. Whitelists work like a checklist of acceptable items, blacklists block on their own, and a whitelist entry overrides a blacklist.
 - **Match All** — a resource is allowed only if it passes **every** filter in the grid. Filters work like a stack of conditions that all have to be true at once.
 
 **Quick example:** suppose you put a **Tag Filter** set to `c:ores` and an **Amount Filter** set to "keep 64 in the chest" in the same channel's grid.
@@ -49,17 +49,17 @@ Use Primary Interaction on the button above the filter grid to toggle between th
 
 ## Round-robin resources
 
-On an Item or Fluid Sender with a filter, the **RR** button beside the filter grid enables resource rotation. It is off by default. Each operation moves one distinct matching resource type from the attached storage, then the next successful operation starts after that type. Duplicate slots count as one type; different components remain distinct. Blocked types are skipped, and no movement leaves the turn unchanged. Existing batch, delay, stock, slot and receiver-distribution rules still apply.
+On a Sender carrying Items or Fluids with a filter, the **RR** button beside the filter grid enables resource rotation. It is off by default. Each operation moves one distinct matching resource type from the attached storage, then the next successful operation starts after that type. Duplicate slots count as one type; different components remain distinct. Blocked types are skipped, and no movement leaves the turn unchanged. Existing batch, delay, stock, slot and receiver-distribution rules still apply.
 
 ## Upgrades
 
 ![Upgrades 2x2 grid](images/filters-upgrades-upgrades.png)
 
-**What it is:** a 2x2 grid of 4 upgrade slots.
+**What it is:** a 3x2 grid of 6 upgrade slots.
 
 **What it does:** upgrade items installed here affect the whole node — they increase the batch caps, lower the minimum tick delay, and unlock special capabilities (like the Chemical and Source channel types).
 
-**Per-node, not per-channel.** Upgrades are shared by **all 9 channels** on the node. Increasing the tier sets each channel's Batch to its new maximum and allows a shorter delay. Non-energy channels keep their configured Delay until you change it.
+**Per-node, not per-channel.** Upgrades are shared by **all 9 channels** on the node. Increasing the tier sets each channel's Batch to its new maximum. Each kind's Batch returns to Max. A higher tier also allows a shorter delay. Non-energy channels keep their configured Delay until you change it.
 
 **What fits in the slots:**
 

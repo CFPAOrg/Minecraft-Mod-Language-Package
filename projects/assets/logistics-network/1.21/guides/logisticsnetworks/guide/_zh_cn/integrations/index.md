@@ -10,3 +10,4 @@ navigation:
 
 - [ComputerCraft](computercraft.md)：通过Lua脚本和显示器读取网络、节点、节点表与实时I/O遥测数据。
 - [Building Gadgets](building-gadgets.md)：使用剪切粘贴小帮手移动节点，使用复制粘贴小帮手和模板复制节点配置。
+- [Curios](curios.md)：在单独的槽位内佩戴扳手，用按键开关，腾出快捷栏的空间。
