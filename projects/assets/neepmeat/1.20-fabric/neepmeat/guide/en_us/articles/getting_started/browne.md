@@ -22,4 +22,4 @@ Processing grave brome in a Rendering Basin yields Precious Oil of Brome, which 
 \columns{\item_render[height=30]{neepmeat:crucible}}{\item_render[height=30]{neepmeat:oil_of_brome_bucket}}
 
 
-\columns[fit=second]{Grave brome is easily cultivated and can be harvested by a Farming Scutter.}{\item_render[height=30]{neepmeat:farming_scutter}}
+\columns[fit=second]{Grave brome is easily cultivated and can be harvested by a Farming Scutter when growing on farmland.}{\item_render[height=30]{neepmeat:farming_scutter}}

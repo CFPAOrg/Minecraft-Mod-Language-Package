@@ -22,4 +22,4 @@ lookup: neepmeat:browne_ingot, neepmeat:packed_browne, neepmeat:oil_of_browne_bu
 \columns{\item_render[height=30]{neepmeat:crucible}}{\item_render[height=30]{neepmeat:oil_of_brome_bucket}}
 
 
-\columns[fit=second]{坟墓雀麦的种植培育难度不高，且可用农作爬虫收割。}{\item_render[height=30]{neepmeat:farming_scutter}}
+\columns[fit=second]{坟墓雀麦的种植培育难度不高，种植于耕地时可用农作爬虫收割。}{\item_render[height=30]{neepmeat:farming_scutter}}
