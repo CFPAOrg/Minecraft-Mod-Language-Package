@@ -57,9 +57,9 @@ card:face("top"):insert(inputItem)
 
 <ItemGrid>
   <ItemIcon id="minecraft:cobblestone" />
-  <ItemIcon id="minecraft:stone" components="minecraft:enchantment_glint_override=true,custom_name=脚本所选" />
+  <ItemIcon id="minecraft:stone" components="minecraft:enchantment_glint_override=true,custom_name=Selected" />
   <ItemIcon id="minecraft:oak_planks" />
-  <ItemIcon id="minecraft:diorite" components="minecraft:enchantment_glint_override=true,custom_name=脚本所选" />
+  <ItemIcon id="minecraft:diorite" components="minecraft:enchantment_glint_override=true,custom_name=Selected" />
   <ItemIcon id="minecraft:deepslate" />
   <ItemIcon id="minecraft:stick" />
 </ItemGrid>
