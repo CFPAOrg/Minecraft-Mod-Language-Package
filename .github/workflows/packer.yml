@@ -9,171 +9,90 @@ on:
       - 'config/packer/**'
       - 'projects/**'
       - '.github/workflows/packer.yml'
+      - '.github/workflows/_pack.yml'
 
+permissions:
+  contents: write
 
 jobs:
-  build-packer:
-    name: Build / Cache Packer
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-          sparse-checkout: src
-
-      # 缓存程序。一方面，在不同job之间需要这么做；另一方面，大约可以改善运行时间？
-      # actions/cache的逻辑会在job末尾缓存打包程序；如果不命中，就自行构造程序。
-      - name: Cache Packer
-        id: cache-packer
-        uses: actions/cache@v4
-        with:
-          key: ${{ runner.os }}-Packer-${{ hashFiles('src/Packer/**') }}
-          path: |
-            build/Packer.exe
-            build/git2-*.dll
-          lookup-only: true
-
-      # 构造程序
-      - name: Build Packer if not cached
-        if: steps.cache-packer.outputs.cache-hit != 'true'
-        # dotnet/sdk#51806 Console Projects fail to compile with <ArtifactsPath>$(MSBuildThisFileDirectory)
-        run: dotnet publish .\src\Packer\Packer.csproj -o ./build -r win-x64
+  pack:
+    uses: ./.github/workflows/_pack.yml
+    with:
+      mode: main
+      grouped: true
 
   build-uploader:
     if: github.repository == 'CFPAOrg/Minecraft-Mod-Language-Package'
     name: Build / Cache Uploader
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 1
           sparse-checkout: src
 
-      # 缓存程序。一方面，在不同job之间需要这么做；另一方面，大约可以改善运行时间？
-      # actions/cache的逻辑会在job末尾缓存打包程序；如果不命中，就自行构造程序。
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
       - name: Cache Uploader
         id: cache-uploader
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           key: ${{ runner.os }}-Uploader-${{ hashFiles('src/Uploader/**') }}
-          path: build/Uploader.exe
+          path: build
           lookup-only: true
 
       # 构造程序
       - name: Build Uploader if not cached
         if: steps.cache-uploader.outputs.cache-hit != 'true'
         # dotnet/sdk#51806 Console Projects fail to compile with <ArtifactsPath>$(MSBuildThisFileDirectory)
-        run: dotnet publish .\src\Uploader\Uploader.csproj -o ./build -r win-x64
-
-  pack:
-    name: Pack Resources and Upload Artifacts/Releases
-    needs: [ build-packer ]
-    strategy:
-      fail-fast: false
-      matrix:
-        # 版本列表。将对这里的每个版本判断，按需打包。
-        # 如需添加新版本，在这里添加即可。
-        version: [ "1.12.2", "1.16", "1.16-fabric", "1.18", "1.18-fabric", "1.19", "1.20", "1.20-fabric", "1.21", "1.21-fabric", "26.1", "26.1-fabric" ]
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v2
-        with:
-          fetch-depth: 20 # 显然，需要有提交历史才能比较提交。20这个数是任意的。
-
-      # 由于Github的限制，这里需要重新拉取打包程序。
-      - name: Restore Packer
-        id: cache-restore
-        uses: actions/cache/restore@v4
-        with:
-          key: ${{ runner.os }}-Packer-${{ hashFiles('src/Packer/**') }}
-          path: |
-            build/Packer.exe
-            build/git2-*.dll
-          fail-on-cache-miss: true # 应由前序保证
-
-      # dotnet/sdk#51806 Console Projects fail to compile with <ArtifactsPath>$(MSBuildThisFileDirectory)
-      - run: mv ./build/* .
-        shell: bash
-
-      - name: Check changed path on ${{ matrix.version }}
-        uses: MarceloPrado/has-changed-path@v1.0
-        id: check-changes
-        with:
-          # 判断位置：该版本文件、该版本配置、代码
-          paths: > 
-            .github/workflows/packer.yml
-            projects/assets/*/${{ matrix.version }}/**
-            projects/templates/**
-            config/packer/${{ matrix.version }}.json
-            src/**
-
-      - name: Run Packer for ${{ matrix.version }}
-        # 分发包中应当包含全部内容
-        run: ./Packer --version="${{ matrix.version }}" --grouped --flattened
-        # 运行逻辑：内容有更改 或 手动运行
-        if: steps.check-changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-
-      # Artifact 上传内容：每个版本一个压缩包，包含了资源包和md5校验文件
-      - name: Upload Artifact for ${{ matrix.version }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: Minecraft-Mod-Language-Modpack-${{ matrix.version }}
-          path: |
-            Minecraft-Mod-Language-Modpack-${{ matrix.version }}.zip
-            ${{ matrix.version }}.md5
-        if: steps.check-changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-      
-      # feat：按命名空间打小包
-      - name: Upload Artifact for ${{ matrix.version }} grouped
-        uses: actions/upload-artifact@v4
-        with:
-          name: grouped-Minecraft-Mod-Language-Modpack-${{ matrix.version }}
-          path: |
-            grouped-Minecraft-Mod-Language-Modpack-${{ matrix.version }}.zip
-        if: steps.check-changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: dotnet publish ./src/Uploader/Uploader.csproj -o ./build -r linux-x64
 
   upload:
-    concurrency: 
+    concurrency:
       group: packer-upload
       cancel-in-progress: false
     if: github.repository == 'CFPAOrg/Minecraft-Mod-Language-Package'
     name: Upload Resource Packs to Various places
     needs: [ pack, build-uploader ]
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4 # 计算 cache key 需要
+      - uses: actions/checkout@v7 # 计算 cache key 需要
         with:
           fetch-depth: 1
           sparse-checkout: src
+
       - name: Restore Uploader
-        id: cache-restore
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           key: ${{ runner.os }}-Uploader-${{ hashFiles('src/Uploader/**') }}
-          path: |
-            build/Uploader.exe
+          path: build
           fail-on-cache-miss: true # 应由前序保证
 
-      # dotnet/sdk#51806 Console Projects fail to compile with <ArtifactsPath>$(MSBuildThisFileDirectory)
-      - run: mv ./build/* .
-        shell: bash
+      - name: Install Uploader
+        run: |
+          mv build/* .
+          chmod +x ./Uploader
 
       # 还原artifact（资源包）
       - name: Restore Artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: artifacts/
-          # pattern: Minecraft-Mod-Language-Modpack-*
-      
-      # Pending: 把按命名空间传的包也传上去
 
       # feat: UTC 20:00~21:00 取消上传（避开远程服务器的4:00-4:10）
       - name: Fail at inappropriate time
-        run: if [ `date -u +%H` -eq 20 ]; then exit -1; fi
         shell: bash
+        run: |
+          hour="$(date -u +%H)"
+          if [ "$hour" = "20" ]; then
+            echo "UTC 20 点避开远程服务器维护窗口，跳过本次上传。"
+            exit 1
+          fi
 
       - name: Run Uploader
-        run: .\Uploader --host="${{ secrets.SSH_IP }}" --name="${{ secrets.SSH_USER }}" --password="${{ secrets.SSH_PWD }}" --port="${{ secrets.SSH_PORT }}"
+        run: ./Uploader --host="${{ secrets.SSH_IP }}" --name="${{ secrets.SSH_USER }}" --password="${{ secrets.SSH_PWD }}" --port="${{ secrets.SSH_PORT }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SHA: ${{ github.sha }}
