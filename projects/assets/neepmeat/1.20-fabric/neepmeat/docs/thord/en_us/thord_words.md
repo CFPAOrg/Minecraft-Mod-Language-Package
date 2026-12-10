@@ -244,7 +244,7 @@ Tests if n1 is greater than or equal to n2. Equivalent to NEEPASM `GTEQ`.
 \cat{conversions}
 # Type Conversions
 
-## \>STR ( x1 -- s1 )
+## >STR ( x1 -- s1 )
 
 Converts the top stack item to a string.
 
@@ -252,7 +252,7 @@ Converts the top stack item to a string.
 123 >STR 
 ```
 
-## \>INT (x1 -- n1 )
+## >INT (x1 -- n1 )
 
 Converts the top stack item to an integer. Will cause an error if the conversion will not work.
 
@@ -261,10 +261,22 @@ Converts the top stack item to an integer. Will cause an error if the conversion
 "hello" >INT # Error
 ```
 
+## REPSTR ( string count -- )
+
+Repeats `string` `count` times putting the result into a new string.
+
+Equivalent to NEEPASM `REPSTR`
+
+```
+# Repeat the string "hello " 4 times
+"hello " 4 repstr
+# Result: "hello hello hello hello "
+```
+
 \cat{memory}
 # Memory
 
-## VARIABLE ( "name" -- )
+## VARIABLE ( name -- )
 
 Allocates a new variable with the name that follows.
 
@@ -279,7 +291,7 @@ variable v
 v ? # result: 123
 ```
 
-## ARRAY ( "name" size -- )
+## ARRAY ( name size -- )
 
 Allocates an array of the following name and size.
 
@@ -308,7 +320,7 @@ Retrieves the data at the given address.
 
 Prints the data stored at the given address. Equivalent to @ .
 
-## ' ( "word" -- addr )
+## ' ( word -- addr )
 
 Looks up the given word (provided in a string) and pushes its address to the stack.
 
