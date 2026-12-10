@@ -263,10 +263,24 @@ begin
 ```
  [1] 错误
 
+## REPSTR ( 字符串 次数 -- )
+
+将`string`（字符串）重复`count`（次数）次，形成新字符串。
+
+和NEEPASM的`REPSTR`一致。
+
+```
+# Repeat the string "hello " 4 times [1]
+"hello " 4 repstr
+# Result: "hello hello hello hello " [2]
+```
+ [1] 将字符串"hello "重复4次
+ [2] 结果："hello hello hello hello "
+
 \cat{memory}
 # 内存
 
-## VARIABLE ( "名称" -- )
+## VARIABLE ( 名称 -- )
 
 分配一个新变量，并取该词后方的名称为变量名。
 
@@ -283,7 +297,7 @@ v ? # result: 123 [2]
  [1] 存储123
  [2] 结果：123
 
-## ARRAY ( "名称" 大小 -- )
+## ARRAY ( 名称 大小 -- )
 
 分配一个新数组，取后方的名称为数组名，大小为数组大小。
 
@@ -315,7 +329,7 @@ a 2 + ?
 
 打印给定地址处的数据。与`@ .`等价。
 
-## ' ( "词" -- 地址 )
+## ' ( 词 -- 地址 )
 
 查找所给词（以字符串形式给出），将其地址压栈。
 
