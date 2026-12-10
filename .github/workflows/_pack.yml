@@ -99,7 +99,7 @@ jobs:
       - name: Run Packer for ${{ matrix.version }}
         if: steps.check-changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         env:
-          # 部分包原则：Packer和配置均没有改动
+          # 部分包原则：是pr里，且Packer和配置均没有改动
           INCREMENT: ${{ inputs.mode == 'pr' && steps.check-changes.outputs.critical == 'false' }}
           GROUPED: ${{ inputs.grouped }}
         shell: bash
