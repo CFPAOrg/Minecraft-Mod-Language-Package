@@ -115,7 +115,7 @@ jobs:
         if: inputs.mode == 'pr' && (steps.check-changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')
         run: unzip -q "Minecraft-Mod-Language-Modpack-${{ matrix.version }}.zip" -d "Minecraft-Mod-Language-Package-${{ matrix.version }}"
 
-      - name: Upload Artifact for ${{ matrix.version }}
+      - name: Upload PR Artifact for ${{ matrix.version }}
         if: inputs.mode == 'pr' && (steps.check-changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')
         uses: actions/upload-artifact@v7
         with:
