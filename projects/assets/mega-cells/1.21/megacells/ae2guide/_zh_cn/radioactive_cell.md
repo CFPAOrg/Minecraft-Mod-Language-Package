@@ -13,7 +13,7 @@ item_ids:
 
 # MEGA元件：放射性化学品元件
 
-作为广泛兼容的一部分，MEGA为使用&zwnj;*通用机械（Mekanism）*&zwnj;和**_应用能源：通用机械附属（Applied Mekanistics）_**的玩家们添加了第二套专用的元件。而如果你没有安装这两者中的任意一个，下方的配方出了错，大可放心无视本页，假装这个元件不存在即可。
+作为跨附属兼容的一部分，MEGA为使用&zwnj;*通用机械（Mekanism）*&zwnj;和**_应用能源：通用机械附属（Applied Mekanistics）_**的玩家们添加了第二套专用的元件。而如果你没有安装这两者中的任意一个，让下方的配方出了错，也大可放心无视本页，假装这个元件不存在即可。
 
 ## 放射性化学品元件
 
@@ -22,7 +22,7 @@ item_ids:
   <ItemImage id="radioactive_chemical_cell" scale="3" />
 </Row>
 
-**MEGA放射性化学品元件**物如其名，用于存储&zwnj;*通用机械（Mekanism）*&zwnj;的“化学品”；它是&zwnj;*应用能源：通用机械附属（Applied Mekanistics）*&zwnj;（及MEGA自身对其的兼容）中常规存储元件的补充。通常而言，使用常规的化学品元件时，各位会发现它们附带一条警告：它们不会存储任何*放射性*的化学品，在通用机械中一般指*核废料*、*钋*、*钚*。而放射性元件则自然*只会*存储上述化学品。
+**MEGA放射性化学品元件**物如其名，用于存储&zwnj;*通用机械*&zwnj;的“化学品”；它是&zwnj;*应用能源：通用机械附属*&zwnj;（及MEGA自身对其的兼容）中常规存储元件的补充。通常而言，使用常规的化学品元件时，各位会发现它们附带一条警告：它们不会存储任何有*放射性*的化学品，在通用机械中一般指*核废料*、*钋*、*钚*。而放射性元件则自然*只会*存储上述化学品。
 
 <Row>
   <RecipeFor id="radioactive_cell_component" />
@@ -33,6 +33,6 @@ item_ids:
 
 ![装有钋的放射性元件](assets/diagrams/radioactive_cell.png)
 
-而为容纳和存储此类高能物质，元件的能耗会大幅上涨，以（天知道什么方法）将它们维持在相对稳定的状态。与<ItemLink id="ae2:item_storage_cell_1k" />的0.5 AE/t、<ItemLink id="ae2:item_storage_cell_256k" />的2.5 AE/t、<ItemLink id="megacells:item_storage_cell_256m" />的5 AE/t等常见能耗相比，单个放射性元件位于接入网络的ME箱子或ME驱动器时，会消耗足足**250 AE/t**。
+而为容纳和存储此类高能物质，元件的能耗会大幅上涨，以（天知道什么方法）将它们维持在相对稳定的状态。与<ItemLink id="ae2:item_storage_cell_1k" />的0.5 AE/t、<ItemLink id="ae2:item_storage_cell_256k" />的2.5 AE/t、<ItemLink id="megacells:item_storage_cell_256m" />的5 AE/t等常见能耗相比，单个放射性元件位于接入网络的ME箱子或ME驱动器时，会消耗足足&zwnj;**250 AE/t**。
 
 最后，为鼓励通用机械的玩家们继续以原方法妥善处理核废料，放射性元件依旧明令禁止存储&zwnj;***用尽的*核废料**。*默认情况下*，想逃过监控裂变反应堆这一步没那么简单。而对那些仍希望使用简单方法的玩家来说，这一行为是可配置的。*如何*配置这一行为留给读者作为习题。

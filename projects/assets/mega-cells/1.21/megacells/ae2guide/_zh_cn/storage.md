@@ -102,7 +102,7 @@ item_ids:
   <ItemImage id="item_storage_cell_256m" scale="4" />
 </Row>
 
-如先前所提，<ItemLink id="megacells:accumulation_processor" />是搭建所有MEGA基础设施的第一步，而更高阶的存储元件又是基础设施中的第一步。这种处理器能*大大增强*<ItemLink id="ae2:cell_component_256k" />的能力，无论是刚开始的**1M**（相当于“1024k”），还是最高的M级——**256M**——它的存储容量甚至超出了256k的*1000*倍。
+如先前所提，<ItemLink id="megacells:accumulation_processor" />是搭建所有MEGA基础设施的第一步，而更高阶的存储元件又是基础设施中的第一步。无论是刚开始的**1M**（相当于“1024k”），还是最高的M级**256M**——它的存储容量甚至超出了256k的*1000*倍，它们都能*大大增强*<ItemLink id="ae2:cell_component_256k" />的能力。
 
 <RecipeFor id="cell_component_1m" />
 <RecipeFor id="cell_component_4m" />
@@ -110,7 +110,7 @@ item_ids:
 <RecipeFor id="cell_component_64m" />
 <RecipeFor id="cell_component_256m" />
 
-当然，能力更强的存储组件在启动时需要能力更强的元件外壳。M级组件所用的物品元件则需要陨钢合成。
+当然，能力更强的存储组件在启动时需要能力更强的元件外壳。M级组件所用的物品元件外壳需由陨钢合成。
 
 <Row>
   <RecipeFor id="mega_item_cell_housing" />
@@ -137,9 +137,9 @@ item_ids:
 
 ## MEGA[便携元件](ae2:items-blocks-machines/storage_cells.md#便携物品元件)
 
-MEGA的所有元件均有对应的便携版本，和AE2自身一样；不过这些元件的大容量需要的能量相对较多。因此，合成这些元件时用到的是<ItemLink id="ae2:dense_energy_cell" />，而非常规的<ItemLink id="ae2:energy_cell" />。
+和AE2自身一样，MEGA的所有元件均有对应的便携版本，不过这些大容量元件需要的能量相对较多。因此，合成这些元件时用到的是<ItemLink id="ae2:dense_energy_cell" />，而非常规的<ItemLink id="ae2:energy_cell" />。
 
-虽然此类便携元件同样支持适用于常规ME便携元件的所有[升级](ae2:items-blocks-machines/upgrade_cards.md)，但就它们较大的能量容量和消耗量而言，常规的<ItemLink id="ae2:energy_card" />*不太*足够。相应的功能则只有<ItemLink id="megacells:greater_energy_card" />能实现。
+虽然此类便携元件同样支持适用于常规ME便携元件的所有[升级](ae2:items-blocks-machines/upgrade_cards.md)，但就它们较大的能量容量和能耗而言，常规的<ItemLink id="ae2:energy_card" />*不太*足够。相应的功能则只有<ItemLink id="megacells:greater_energy_card" />能实现。
 
 <Row>
   <RecipeFor id="portable_item_cell_1m" />

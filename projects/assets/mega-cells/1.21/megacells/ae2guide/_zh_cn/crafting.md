@@ -51,7 +51,7 @@ item_ids:
 <BlockImage id="mega_crafting_accelerator" scale="4" />
 <RecipeFor id="mega_crafting_accelerator" />
 
-而也是为了补齐全套，MEGA同样添加了MEGA版本的<ItemLink id="ae2:crafting_monitor" />。它的功能和标准的监控器没有区别，不过它确实可以作为先前所提设备的补充，能保证外观风格一致——整个CPU多方块都是时髦的漆黑。
+为了补齐全套，MEGA同样添加了MEGA版本的<ItemLink id="ae2:crafting_monitor" />。它的功能和标准的监控器没有区别，不过它确实可以作为先前所提设备的补充，能保证外观风格一致：整个CPU多方块都是时髦的漆黑。
 
 <BlockImage id="mega_crafting_monitor" scale="4" />
 <RecipeFor id="mega_crafting_monitor" />
