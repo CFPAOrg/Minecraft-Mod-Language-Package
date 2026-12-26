@@ -17,7 +17,9 @@ Myotus为AE2的`终端设置`界面新增了标签页，内含若干简单设置
 
 <Translate key="gui.myotus.checkbox.show_upgrade_panel_button" bold="true" />用于设置终端侧栏是否显示“显示Myotus终端升级面板”按钮。
 
-<Translate key="gui.myotus.checkbox.show_view_cell_slots.only" bold="true" />用于设置终端升级面板中是否展示AE2显示元件槽位。此选项仅在Minecraft 1.21.1可用；在Minecraft 1.20.1中，该选项会被禁用，且标记为“仅限1.21.1”。
+在Minecraft 1.21.1和26.1.2中，<Translate key="gui.myotus.checkbox.show_view_cell_slots" bold="true" />能显示和隐藏终端升级面板中第二列的AE2显示元件槽位。面板会根据终端的可见行数显示最多5行，滚动即可查看其余槽位。当一列滚动至最后一个槽位时，该列保持不动，另一列仍可继续滚动。
+
+在Minecraft 1.20.1中，AE2直接管理显示元件槽位，因此该设置已禁用。
 
 
 ## 按键设置

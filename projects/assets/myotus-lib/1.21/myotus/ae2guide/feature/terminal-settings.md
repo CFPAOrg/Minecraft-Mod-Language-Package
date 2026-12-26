@@ -18,8 +18,10 @@ Settings for Myotus-related mods can also be managed here.
 
 <Translate key="gui.myotus.checkbox.show_upgrade_panel_button" bold="true" /> controls whether the terminal toolbar shows the button that opens the Myotus Terminal Upgrade Panel.
 
-<Translate key="gui.myotus.checkbox.show_view_cell_slots.only" bold="true" /> controls whether the Terminal Upgrade Panel shows a second column for AE2 View Cell slots. This
-option works on Minecraft 1.21.1. On Minecraft 1.20.1, it is shown as disabled and marked as 1.21.1-only.
+On Minecraft 1.21.1 and 26.1.2, <Translate key="gui.myotus.checkbox.show_view_cell_slots" bold="true" /> shows or hides the second column of AE2 View Cell slots in the Terminal Upgrade Panel.
+The panel matches the number of visible terminal rows, up to five. Scroll to reach additional slots. Once a column reaches its last page, it stays in place while the other column continues scrolling.
+
+On Minecraft 1.20.1, AE2 manages View Cell slots directly, so this setting is disabled.
 
 
 ## Key Settings
